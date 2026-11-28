@@ -13,6 +13,7 @@ class ClientBase(BaseModel):
     date_of_birth: date | None = None
     national_id: str | None = Field(default=None, max_length=32)
     passport_number: str | None = Field(default=None, max_length=32)
+    passport_issue_date: date | None = None
     passport_expiry: date | None = None
     notes: str | None = Field(default=None, max_length=2000)
 
@@ -46,6 +47,7 @@ class ClientUpdate(BaseModel):
     date_of_birth: date | None = None
     national_id: str | None = Field(default=None, max_length=32)
     passport_number: str | None = Field(default=None, max_length=32)
+    passport_issue_date: date | None = None
     passport_expiry: date | None = None
     notes: str | None = Field(default=None, max_length=2000)
 

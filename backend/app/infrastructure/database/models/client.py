@@ -25,6 +25,7 @@ class Client(Base):
 
     passport_number: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
     national_id: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
+    passport_issue_date: Mapped[date | None] = mapped_column(Date, nullable=True)
     passport_expiry: Mapped[date | None] = mapped_column(Date, nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
 

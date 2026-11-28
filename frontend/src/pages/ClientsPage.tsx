@@ -32,6 +32,7 @@ export function ClientsPage() {
   const [dateOfBirth, setDateOfBirth] = useState("");
   const [nationalId, setNationalId] = useState("");
   const [passportNumber, setPassportNumber] = useState("");
+  const [passportIssueDate, setPassportIssueDate] = useState("");
   const [passportExpiry, setPassportExpiry] = useState("");
   const [notes, setNotes] = useState("");
 
@@ -51,6 +52,7 @@ export function ClientsPage() {
   const [editDateOfBirth, setEditDateOfBirth] = useState("");
   const [editNationalId, setEditNationalId] = useState("");
   const [editPassportNumber, setEditPassportNumber] = useState("");
+  const [editPassportIssueDate, setEditPassportIssueDate] = useState("");
   const [editPassportExpiry, setEditPassportExpiry] = useState("");
   const [editNotes, setEditNotes] = useState("");
   const [editMrzInfo, setEditMrzInfo] = useState<string | null>(null);
@@ -72,6 +74,7 @@ export function ClientsPage() {
     setDateOfBirth("");
     setNationalId("");
     setPassportNumber("");
+    setPassportIssueDate("");
     setPassportExpiry("");
     setNotes("");
     setMrzLine1("");
@@ -91,6 +94,7 @@ export function ClientsPage() {
     setEditDateOfBirth(client.date_of_birth ?? "");
     setEditNationalId(client.national_id ?? "");
     setEditPassportNumber(client.passport_number ?? "");
+    setEditPassportIssueDate(client.passport_issue_date ?? "");
     setEditPassportExpiry(client.passport_expiry ?? "");
     setEditNotes(client.notes ?? "");
     setEditMrzInfo(null);
@@ -274,6 +278,7 @@ export function ClientsPage() {
       date_of_birth: dateOfBirth || null,
       national_id: nationalId.trim().toUpperCase() || null,
       passport_number: normalizedPassport || null,
+      passport_issue_date: passportIssueDate || null,
       passport_expiry: passportExpiry || null,
       notes: notes.trim() || null,
     });
@@ -296,7 +301,8 @@ export function ClientsPage() {
         date_of_birth: editDateOfBirth || null,
         national_id: editNationalId.trim().toUpperCase() || null,
         passport_number: editPassportNumber.trim().toUpperCase() || null,
-        passport_expiry: editPassportExpiry || null,
+        passport_issue_date: editPassportIssueDate || null,
+      passport_expiry: editPassportExpiry || null,
         notes: editNotes.trim() || null,
       },
     });
@@ -478,6 +484,19 @@ export function ClientsPage() {
           <label style={{ display: "grid", gap: "0.25rem", fontSize: "0.82rem" }}>
             Date de naissance
             <input type="date" value={dateOfBirth} onChange={(e) => setDateOfBirth(e.target.value)} style={{ padding: "0.5rem", borderRadius: 6, border: "1px solid #cbd5e1" }} />
+          </label>
+          <label style={{ display: "grid", gap: "0.25rem", fontSize: "0.82rem" }}>
+            Date de délivrance
+            <input
+              type="date"
+              value={passportIssueDate}
+              onChange={(e) => setPassportIssueDate(e.target.value)}
+              style={{ padding: "0.5rem", borderRadius: 6, border: "1px solid #cbd5e1" }}
+            />
+          </label>
+          <label style={{ display: "grid", gap: "0.25rem", fontSize: "0.82rem" }}>
+            Date de délivrance
+            <input type="date" value={passportIssueDate} onChange={(e) => setPassportIssueDate(e.target.value)} style={{ padding: "0.5rem", borderRadius: 6, border: "1px solid #cbd5e1" }} />
           </label>
           <label style={{ display: "grid", gap: "0.25rem", fontSize: "0.82rem" }}>
             Expiration passeport
@@ -714,6 +733,10 @@ export function ClientsPage() {
                               <label style={{ display: "grid", gap: "0.2rem", fontSize: "0.8rem" }}>
                                 Date de naissance
                                 <input type="date" value={editDateOfBirth} onChange={(e) => setEditDateOfBirth(e.target.value)} style={{ padding: "0.45rem", borderRadius: 6, border: "1px solid #cbd5e1" }} />
+                              </label>
+                              <label style={{ display: "grid", gap: "0.2rem", fontSize: "0.8rem" }}>
+                                Date de délivrance
+                                <input type="date" value={editPassportIssueDate} onChange={(e) => setEditPassportIssueDate(e.target.value)} style={{ padding: "0.45rem", borderRadius: 6, border: "1px solid #cbd5e1" }} />
                               </label>
                               <label style={{ display: "grid", gap: "0.2rem", fontSize: "0.8rem" }}>
                                 Expiration passeport

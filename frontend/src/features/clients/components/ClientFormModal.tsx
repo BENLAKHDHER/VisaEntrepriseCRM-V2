@@ -24,6 +24,7 @@ export function ClientFormModal({
   const [nationality, setNationality] = useState(initialClient?.nationality ?? "TUN");
   const [dateOfBirth, setDateOfBirth] = useState(initialClient?.date_of_birth ?? "");
   const [passportNumber, setPassportNumber] = useState(initialClient?.passport_number ?? "");
+  const [passportIssueDate, setPassportIssueDate] = useState(initialClient?.passport_issue_date ?? "");
   const [passportExpiry, setPassportExpiry] = useState(initialClient?.passport_expiry ?? "");
   const [notes, setNotes] = useState(initialClient?.notes ?? "");
 
@@ -37,6 +38,7 @@ export function ClientFormModal({
       nationality: nationality.trim() || null,
       date_of_birth: dateOfBirth || null,
       passport_number: passportNumber.trim() || null,
+      passport_issue_date: passportIssueDate || null,
       passport_expiry: passportExpiry || null,
       notes: notes.trim() || null,
     });
@@ -89,6 +91,10 @@ export function ClientFormModal({
             <label style={{ display: "grid", gap: "0.25rem", fontSize: "0.85rem" }}>
               N° Passeport
               <input value={passportNumber} onChange={(e) => setPassportNumber(e.target.value)} style={inputStyle} />
+            </label>
+            <label style={{ display: "grid", gap: "0.25rem", fontSize: "0.85rem" }}>
+              Date de délivrance
+              <input type="date" value={passportIssueDate} onChange={(e) => setPassportIssueDate(e.target.value)} style={inputStyle} />
             </label>
             <label style={{ display: "grid", gap: "0.25rem", fontSize: "0.85rem" }}>
               Expiration passeport

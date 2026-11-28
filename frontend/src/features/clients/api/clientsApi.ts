@@ -10,6 +10,7 @@ export interface ClientItem {
   date_of_birth: string | null;
   national_id: string | null;
   passport_number: string | null;
+  passport_issue_date: string | null;
   passport_expiry: string | null;
   notes: string | null;
   created_at: string;
@@ -33,6 +34,7 @@ export interface ClientPayload {
   date_of_birth?: string | null;
   national_id?: string | null;
   passport_number?: string | null;
+  passport_issue_date?: string | null;
   passport_expiry?: string | null;
   notes?: string | null;
 }
